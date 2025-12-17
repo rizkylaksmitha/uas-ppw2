@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PegawaiController;
 
 Route::get('/', [App\Http\Controllers\MainController::class, 'index'])->name('index');
 
@@ -12,3 +13,5 @@ Route::prefix('/pekerjaan')->group(function () {
     Route::put('update', [App\Http\Controllers\PekerjaanController::class, 'update'])->name('pekerjaan.update');
     Route::delete('delete', [App\Http\Controllers\PekerjaanController::class, 'destroy'])->name('pekerjaan.destroy');
 });
+
+Route::resource('pegawai', PegawaiController::class);
